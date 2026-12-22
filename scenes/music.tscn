@@ -2,7 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://ys5lh20sjugm" path="res://assets/music/time_for_adventure.mp3" id="1_dwt8s"]
 
-[node name="Music" type="AudioStreamPlayer2D"]
+[node name="Music" type="AudioStreamPlayer"]
 stream = ExtResource("1_dwt8s")
 autoplay = true
 bus = &"Music"

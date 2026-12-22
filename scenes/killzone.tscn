@@ -3,28 +3,18 @@
 [ext_resource type="Script" path="res://scripts/killzone.gd" id="1_mbu68"]
 [ext_resource type="AudioStream" uid="uid://o64dqbywrf7n" path="res://assets/sounds/death_new.wav" id="2_xuwol"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x015r"]
-size = Vector2(8, 1)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kill"]
 
 [node name="Killzone" type="Area2D"]
+collision_layer = 0
 collision_mask = 2
+monitorable = false
 script = ExtResource("1_mbu68")
 
-[node name="Timer" type="Timer" parent="."]
-one_shot = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("WorldBoundaryShape2D_kill")
 
 [node name="kill" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_xuwol")
 volume_db = 8.5
 bus = &"SFX"
-
-[node name="Area2D" type="Area2D" parent="."]
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0, -9.5)
-shape = SubResource("RectangleShape2D_x015r")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

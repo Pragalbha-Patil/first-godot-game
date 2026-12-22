@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0powerup0001"]
+
+[ext_resource type="Script" path="res://scripts/powerup.gd" id="1_pow"]
+[ext_resource type="Texture2D" uid="uid://ph12acklubx7" path="res://assets/sprites/fruit.png" id="2_fruit"]
+[ext_resource type="AudioStream" uid="uid://b60kdtvfixhko" path="res://assets/sounds/power_up.wav" id="3_sfx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pow"]
+radius = 6.0
+
+[node name="Powerup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_pow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_fruit")
+region_enabled = true
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pow")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sfx")
+bus = &"SFX"

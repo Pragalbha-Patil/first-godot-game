@@ -1,26 +1,18 @@
 extends Area2D
+## Death floor. Damages the player when they fall into a pit.
 
-@onready var timer = $Timer
-@onready var kill_sound = $kill
-@onready var collision_shape_2d = $CollisionShape2D
-var kill_player = true
-
-func _on_body_entered(body):
-	if !kill_player:
-		pass
-	else:
-		kill_sound.play()
-		timer.start()
-		Engine.time_scale = 0.5
-		body.move_local_y(-15)
-		body.rotate(-20)
-		body.get_node("CollisionShape2D").queue_free()
-
-func _on_timer_timeout():
-	Engine.time_scale = 1
-	get_tree().reload_current_scene()
+@onready var kill_sound: AudioStreamPlayer2D = $kill
 
 
-func _on_area_2d_body_entered(body):
-	kill_player = false
-	get_parent().emit_signal("tree_exiting") # this signal is handled by the parent (in our case: "slime") to perform actions
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+
+func _on_body_entered(body: Node) -> void:
+	if not body.is_in_group("player"):
+		return
+	var player := body as Player
+	if player == null or player.is_dead:
+		return
+	kill_sound.play()
+	player.fall_into_pit()
