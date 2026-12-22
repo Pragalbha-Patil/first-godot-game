@@ -31,10 +31,14 @@ var _last_direction := Vector2.RIGHT
 
 @onready var camera: Camera2D = $Camera2D
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var aim_guide: Line2D = $AimGuide
+@onready var aim_marker: Polygon2D = $AimMarker
 
 
 func _ready() -> void:
 	add_to_group("survivor_player")
+	if DisplayServer.get_name() != "headless":
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	health_changed.emit(health, MAX_HEALTH)
 	experience_changed.emit(experience, experience_required, level)
 
@@ -63,6 +67,20 @@ func _physics_process(delta: float) -> void:
 	global_position.y = clampf(global_position.y, -900.0, 900.0)
 	sprite.flip_h = _last_direction.x < 0.0
 	sprite.modulate = Color(1.0, 0.55, 0.55) if invulnerable_time > 0.0 else Color.WHITE
+	_update_aim_guide()
+
+
+func _update_aim_guide() -> void:
+	var aim := get_global_mouse_position() - global_position
+	if aim.length_squared() < 16.0:
+		aim = _last_direction
+	var direction := aim.normalized()
+	aim_guide.points = PackedVector2Array([direction * 24.0, direction * 94.0])
+	aim_marker.position = direction * 102.0
+	aim_marker.rotation = direction.angle()
+	var ready := active_cooldown <= 0.0
+	aim_guide.default_color = Color(1.0, 0.72, 0.28, 0.72) if ready else Color(0.55, 0.58, 0.68, 0.35)
+	aim_marker.color = Color(1.0, 0.82, 0.35, 0.95) if ready else Color(0.55, 0.58, 0.68, 0.5)
 
 
 func _start_charge() -> void:

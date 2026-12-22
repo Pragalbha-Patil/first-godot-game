@@ -133,32 +133,32 @@ func _build_hud() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UIHelpers.make_theme()
 	layer.add_child(root)
-	_hud_health = UIHelpers.make_label("", 28, UIHelpers.COLOR_DANGER)
-	_hud_health.position = Vector2(24, 20)
+	_hud_health = UIHelpers.make_label("", 21, UIHelpers.COLOR_DANGER, true)
+	_hud_health.position = Vector2(18, 14)
 	root.add_child(_hud_health)
-	_hud_time = UIHelpers.make_label("00:00", 40, UIHelpers.COLOR_ACCENT)
+	_hud_time = UIHelpers.make_label("00:00", 30, UIHelpers.COLOR_ACCENT, true)
 	_hud_time.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_hud_time.position = Vector2(-80, 18)
-	_hud_time.size = Vector2(160, 50)
+	_hud_time.position = Vector2(-70, 12)
+	_hud_time.size = Vector2(140, 42)
 	_hud_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(_hud_time)
-	_hud_level = UIHelpers.make_label("LEVEL 1", 24, UIHelpers.COLOR_TEXT)
-	_hud_level.position = Vector2(24, 58)
+	_hud_level = UIHelpers.make_label("LEVEL 1", 18, UIHelpers.COLOR_TEXT)
+	_hud_level.position = Vector2(18, 44)
 	root.add_child(_hud_level)
-	_hud_active = UIHelpers.make_label("CHARGE READY", 24, UIHelpers.COLOR_ACCENT)
+	_hud_active = UIHelpers.make_label("CHARGE READY", 18, UIHelpers.COLOR_ACCENT)
 	_hud_active.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_hud_active.offset_left = -260.0
-	_hud_active.offset_top = -72.0
-	_hud_active.offset_right = -24.0
-	_hud_active.offset_bottom = -40.0
+	_hud_active.offset_left = -220.0
+	_hud_active.offset_top = -58.0
+	_hud_active.offset_right = -18.0
+	_hud_active.offset_bottom = -30.0
 	_hud_active.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	root.add_child(_hud_active)
 	_xp_bar = ProgressBar.new()
 	_xp_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_xp_bar.offset_left = 24.0
-	_xp_bar.offset_right = -24.0
-	_xp_bar.offset_top = -34.0
-	_xp_bar.offset_bottom = -16.0
+	_xp_bar.offset_left = 18.0
+	_xp_bar.offset_right = -18.0
+	_xp_bar.offset_top = -22.0
+	_xp_bar.offset_bottom = -10.0
 	_xp_bar.show_percentage = false
 	root.add_child(_xp_bar)
 
@@ -188,12 +188,12 @@ func _show_upgrade_draft(_level: int) -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(920, 0)
+	panel.custom_minimum_size = Vector2(760, 0)
 	center.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
 	panel.add_child(vbox)
-	var title := UIHelpers.make_label("CHOOSE YOUR BOON", 48, UIHelpers.COLOR_ACCENT)
+	var title := UIHelpers.make_label("CHOOSE YOUR BOON", 36, UIHelpers.COLOR_ACCENT, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title)
 	var choices := [
@@ -206,8 +206,8 @@ func _show_upgrade_draft(_level: int) -> void:
 	]
 	choices.shuffle()
 	for choice in choices.slice(0, 3):
-		var button := UIHelpers.make_button("%s\n%s" % [choice[1], choice[2]], 26)
-		button.custom_minimum_size = Vector2(760, 76)
+		var button := UIHelpers.make_button("%s\n%s" % [choice[1], choice[2]], 21)
+		button.custom_minimum_size = Vector2(620, 64)
 		button.pressed.connect(_select_upgrade.bind(choice[0]))
 		vbox.add_child(button)
 	vbox.get_child(1).grab_focus()
@@ -239,20 +239,20 @@ func _show_result(title_text: String, body_text: String) -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(680, 0)
+	panel.custom_minimum_size = Vector2(560, 0)
 	center.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
 	panel.add_child(vbox)
-	var title := UIHelpers.make_label(title_text, 48, UIHelpers.COLOR_ACCENT)
+	var title := UIHelpers.make_label(title_text, 36, UIHelpers.COLOR_ACCENT, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title)
-	var body := UIHelpers.make_label(body_text, 28, UIHelpers.COLOR_TEXT)
+	var body := UIHelpers.make_label(body_text, 22, UIHelpers.COLOR_TEXT)
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(body)
-	var retry := UIHelpers.make_button("Try Again", 28)
+	var retry := UIHelpers.make_button("Try Again", 22)
 	retry.pressed.connect(func(): get_tree().paused = false; get_tree().reload_current_scene())
 	vbox.add_child(retry)
-	var menu := UIHelpers.make_button("Main Menu", 28)
+	var menu := UIHelpers.make_button("Main Menu", 22)
 	menu.pressed.connect(func(): get_tree().paused = false; get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	vbox.add_child(menu)

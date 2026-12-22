@@ -225,6 +225,7 @@ Retired platformer code may remain temporarily during the vertical slice but mus
 - [ ] Build Knight's Blade and Blessed Daggers.
 - [ ] Build Corrupted Slime and one contrasting ranged or lunging enemy. (Basic pursuer implemented.)
 - [x] Add XP shard drops, pickup attraction, XP curve, and level-up draft.
+- [x] Add visible mouse aim guidance, compact regular-weight UI, and an original procedural gothic ambient score.
 
 ### Phase C — Complete run
 

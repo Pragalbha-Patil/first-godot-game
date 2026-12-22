@@ -18,8 +18,8 @@ const COLOR_BUTTON_DISABLED := Color(0.11, 0.12, 0.2, 1.0)
 
 static func make_theme() -> Theme:
 	var theme := Theme.new()
-	theme.default_font = FONT_BOLD
-	theme.default_font_size = 32
+	theme.default_font = FONT_REGULAR
+	theme.default_font_size = 26
 	theme.set_color("font_color", "Label", COLOR_TEXT)
 	theme.set_color("font_color", "Button", COLOR_TEXT)
 	theme.set_color("font_hover_color", "Button", COLOR_ACCENT)
@@ -50,11 +50,11 @@ static func _button_box(color: Color, border_color: Color = Color(0, 0, 0, 0)) -
 	box.bg_color = color
 	box.border_color = border_color
 	box.set_border_width_all(4 if border_color.a > 0.0 else 0)
-	box.set_corner_radius_all(8)
-	box.content_margin_left = 24.0
-	box.content_margin_right = 24.0
-	box.content_margin_top = 10.0
-	box.content_margin_bottom = 10.0
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 20.0
+	box.content_margin_right = 20.0
+	box.content_margin_top = 8.0
+	box.content_margin_bottom = 8.0
 	return box
 
 
@@ -63,29 +63,29 @@ static func _panel_box() -> StyleBoxFlat:
 	box.bg_color = COLOR_PANEL
 	box.border_color = Color(0.35, 0.42, 0.68, 1.0)
 	box.set_border_width_all(4)
-	box.set_corner_radius_all(12)
-	box.content_margin_left = 32.0
-	box.content_margin_right = 32.0
-	box.content_margin_top = 28.0
-	box.content_margin_bottom = 28.0
+	box.set_corner_radius_all(8)
+	box.content_margin_left = 26.0
+	box.content_margin_right = 26.0
+	box.content_margin_top = 22.0
+	box.content_margin_bottom = 22.0
 	return box
 
 
-static func make_label(text: String, font_size: int = 32, color: Color = COLOR_TEXT) -> Label:
+static func make_label(text: String, font_size: int = 26, color: Color = COLOR_TEXT, bold := false) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_override("font", FONT_BOLD)
+	label.add_theme_font_override("font", FONT_BOLD if bold else FONT_REGULAR)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	return label
 
 
-static func make_button(text: String, font_size: int = 32) -> Button:
+static func make_button(text: String, font_size: int = 26) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.add_theme_font_override("font", FONT_BOLD)
+	button.add_theme_font_override("font", FONT_REGULAR)
 	button.add_theme_font_size_override("font_size", font_size)
-	button.custom_minimum_size = Vector2(360, 0)
+	button.custom_minimum_size = Vector2(300, 0)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_ALL
 	return button

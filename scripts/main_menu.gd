@@ -64,7 +64,7 @@ func _build() -> void:
 	add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(720, 0)
+	panel.custom_minimum_size = Vector2(620, 0)
 	center.add_child(panel)
 
 	_main_panel = VBoxContainer.new()
@@ -72,11 +72,11 @@ func _build() -> void:
 	_main_panel.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(_main_panel)
 
-	_title_label = UIHelpers.make_label("FIRST KNIGHT", 68, UIHelpers.COLOR_ACCENT)
+	_title_label = UIHelpers.make_label("FIRST KNIGHT", 56, UIHelpers.COLOR_ACCENT, true)
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_main_panel.add_child(_title_label)
 
-	_subtitle_label = UIHelpers.make_label("Survive the fallen courtyard.", 28, UIHelpers.COLOR_MUTED)
+	_subtitle_label = UIHelpers.make_label("Survive the fallen courtyard.", 24, UIHelpers.COLOR_MUTED)
 	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_main_panel.add_child(_subtitle_label)
 
@@ -104,7 +104,7 @@ func _build() -> void:
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_main_panel.add_child(_quit_button)
 
-	_progress_label = UIHelpers.make_label("", 24, UIHelpers.COLOR_MUTED)
+	_progress_label = UIHelpers.make_label("", 18, UIHelpers.COLOR_MUTED)
 	_progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_main_panel.add_child(_progress_label)
 

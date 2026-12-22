@@ -24,6 +24,18 @@ texture = SubResource("Atlas_knight")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Shape_player")
 
+[node name="AimGuide" type="Line2D" parent="."]
+z_index = -1
+width = 2.0
+default_color = Color(1, 0.72, 0.28, 0.72)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AimMarker" type="Polygon2D" parent="."]
+z_index = 12
+polygon = PackedVector2Array(8, 0, -5, -5, -2, 0, -5, 5)
+color = Color(1, 0.82, 0.35, 0.95)
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0

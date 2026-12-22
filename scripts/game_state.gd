@@ -14,7 +14,7 @@ var completed := false
 var total_coins_collected := 0
 
 var master_volume := 1.0
-var music_volume := 0.8
+var music_volume := 0.55
 var sfx_volume := 0.9
 var fullscreen := false
 var screen_shake := true
