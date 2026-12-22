@@ -7,11 +7,15 @@ const PROJECTILE_SCENE := preload("res://scenes/survivor_projectile.tscn")
 const SHARD_SCENE := preload("res://scenes/experience_shard.tscn")
 const PAUSE_MENU_SCRIPT := preload("res://scripts/survivor_pause_menu.gd")
 const DARKNESS_SCRIPT := preload("res://scripts/player_darkness.gd")
+const COIN_SCENE := preload("res://scenes/run_coin.tscn")
+const COIN_TEXTURE: Texture2D = preload("res://assets/sprites/coin.png")
+const COIN_SOUND: AudioStream = preload("res://assets/sounds/coin.wav")
 const RUN_DURATION := 600.0
 
 var player: CharacterBody2D
 var elapsed := 0.0
 var kills := 0
+var coins := 0
 var _spawn_timer := 0.0
 var _attack_timer := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -19,15 +23,16 @@ var _hud_time: Label
 var _hud_health: Label
 var _hud_level: Label
 var _hud_active: Label
+var _hud_coins: Label
 var _xp_bar: ProgressBar
 var _upgrade_layer: CanvasLayer
 var _pause_menu: CanvasLayer
 var _run_finished := false
+var _coin_sound: AudioStreamPlayer
 
 
 func _ready() -> void:
 	add_to_group("run_manager")
-	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.seed = int(Time.get_unix_time_from_system())
 	_build_arena()
 	player = PLAYER_SCENE.instantiate() as CharacterBody2D
@@ -43,6 +48,10 @@ func _ready() -> void:
 	_pause_menu = PAUSE_MENU_SCRIPT.new() as CanvasLayer
 	_pause_menu.resume_requested.connect(_resume_run)
 	add_child(_pause_menu)
+	_coin_sound = AudioStreamPlayer.new()
+	_coin_sound.stream = COIN_SOUND
+	_coin_sound.bus = &"SFX"
+	add_child(_coin_sound)
 	_on_health_changed(player.health, 100)
 	_on_experience_changed(0, player.experience_required, player.level)
 
@@ -161,6 +170,19 @@ func _on_enemy_defeated(enemy: Node2D, experience_value: int) -> void:
 	shard.position = enemy.position
 	shard.value = experience_value
 	call_deferred("add_child", shard)
+	if _rng.randf() < 0.36:
+		var coin := COIN_SCENE.instantiate() as Area2D
+		coin.position = enemy.position + Vector2(_rng.randf_range(-10.0, 10.0), _rng.randf_range(-10.0, 10.0))
+		coin.collected.connect(_on_coin_collected)
+		call_deferred("add_child", coin)
+	_hud_level.text = "LEVEL %d   KILLS %d" % [player.level, kills]
+
+
+func _on_coin_collected(value: int) -> void:
+	coins += value
+	_hud_coins.text = "%d" % coins
+	_coin_sound.pitch_scale = 1.0 + minf(float(coins % 8) * 0.025, 0.18)
+	_coin_sound.play()
 
 
 func _build_hud() -> void:
@@ -183,6 +205,27 @@ func _build_hud() -> void:
 	_hud_level = UIHelpers.make_label("LEVEL 1", 18, UIHelpers.COLOR_TEXT)
 	_hud_level.position = Vector2(18, 44)
 	root.add_child(_hud_level)
+	var coin_box := HBoxContainer.new()
+	coin_box.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	coin_box.offset_left = -116.0
+	coin_box.offset_top = 14.0
+	coin_box.offset_right = -18.0
+	coin_box.offset_bottom = 46.0
+	coin_box.alignment = BoxContainer.ALIGNMENT_END
+	coin_box.add_theme_constant_override("separation", 6)
+	root.add_child(coin_box)
+	var coin_icon := TextureRect.new()
+	var coin_atlas := AtlasTexture.new()
+	coin_atlas.atlas = COIN_TEXTURE
+	coin_atlas.region = Rect2(0, 0, 16, 16)
+	coin_icon.texture = coin_atlas
+	coin_icon.custom_minimum_size = Vector2(24, 24)
+	coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin_box.add_child(coin_icon)
+	_hud_coins = UIHelpers.make_label("0", 20, UIHelpers.COLOR_ACCENT, true)
+	_hud_coins.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	coin_box.add_child(_hud_coins)
 	_hud_active = UIHelpers.make_label("CHARGE READY", 18, UIHelpers.COLOR_ACCENT)
 	_hud_active.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_hud_active.offset_left = -220.0

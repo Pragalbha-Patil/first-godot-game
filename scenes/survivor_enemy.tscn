@@ -1,25 +1,56 @@
-[gd_scene load_steps=5 format=3]
-
+[gd_scene load_steps=16 format=3]
 [ext_resource type="Script" path="res://scripts/survivor_enemy.gd" id="1_enemy"]
 [ext_resource type="Texture2D" path="res://assets/sprites/slime_green.png" id="2_slime"]
-
-[sub_resource type="AtlasTexture" id="Atlas_slime"]
+[sub_resource type="AtlasTexture" id="s00"]
+atlas = ExtResource("2_slime")
+region = Rect2(0, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="s01"]
+atlas = ExtResource("2_slime")
+region = Rect2(24, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="s02"]
+atlas = ExtResource("2_slime")
+region = Rect2(48, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="s03"]
+atlas = ExtResource("2_slime")
+region = Rect2(72, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="s10"]
 atlas = ExtResource("2_slime")
 region = Rect2(0, 24, 24, 24)
-
+[sub_resource type="AtlasTexture" id="s11"]
+atlas = ExtResource("2_slime")
+region = Rect2(24, 24, 24, 24)
+[sub_resource type="AtlasTexture" id="s12"]
+atlas = ExtResource("2_slime")
+region = Rect2(48, 24, 24, 24)
+[sub_resource type="AtlasTexture" id="s13"]
+atlas = ExtResource("2_slime")
+region = Rect2(72, 24, 24, 24)
+[sub_resource type="AtlasTexture" id="s20"]
+atlas = ExtResource("2_slime")
+region = Rect2(0, 48, 24, 24)
+[sub_resource type="AtlasTexture" id="s21"]
+atlas = ExtResource("2_slime")
+region = Rect2(24, 48, 24, 24)
+[sub_resource type="AtlasTexture" id="s22"]
+atlas = ExtResource("2_slime")
+region = Rect2(48, 48, 24, 24)
+[sub_resource type="AtlasTexture" id="s23"]
+atlas = ExtResource("2_slime")
+region = Rect2(72, 48, 24, 24)
+[sub_resource type="SpriteFrames" id="EnemyFrames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("s00")}, {"duration": 1.0, "texture": SubResource("s01")}, {"duration": 1.0, "texture": SubResource("s02")}, {"duration": 1.0, "texture": SubResource("s03")}], "loop": false, "name": &"attack", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("s20")}, {"duration": 1.0, "texture": SubResource("s21")}, {"duration": 1.0, "texture": SubResource("s22")}, {"duration": 1.0, "texture": SubResource("s23")}], "loop": false, "name": &"death", "speed": 14.0}, {"frames": [{"duration": 1.0, "texture": SubResource("s10")}, {"duration": 1.0, "texture": SubResource("s11")}, {"duration": 1.0, "texture": SubResource("s12")}, {"duration": 1.0, "texture": SubResource("s13")}], "loop": true, "name": &"move", "speed": 10.0}]
 [sub_resource type="CircleShape2D" id="Shape_enemy"]
 radius = 12.0
-
 [node name="SurvivorEnemy" type="CharacterBody2D"]
 z_index = 5
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_enemy")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -8)
 scale = Vector2(2, 2)
-texture = SubResource("Atlas_slime")
-
+sprite_frames = SubResource("EnemyFrames")
+animation = &"move"
+autoplay = "move"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Shape_enemy")

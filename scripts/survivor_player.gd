@@ -30,7 +30,7 @@ var _dash_direction := Vector2.RIGHT
 var _last_direction := Vector2.RIGHT
 
 @onready var camera: Camera2D = $Camera2D
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var aim_guide: Line2D = $AimGuide
 @onready var aim_marker: Polygon2D = $AimMarker
 
@@ -67,7 +67,19 @@ func _physics_process(delta: float) -> void:
 	global_position.y = clampf(global_position.y, -900.0, 900.0)
 	sprite.flip_h = _last_direction.x < 0.0
 	sprite.modulate = Color(1.0, 0.55, 0.55) if invulnerable_time > 0.0 else Color.WHITE
+	_update_animation(input)
 	_update_aim_guide()
+
+
+func _update_animation(input: Vector2) -> void:
+	if health <= 0:
+		sprite.play("hurt")
+	elif _dash_time > 0.0:
+		sprite.play("charge")
+	elif input.length_squared() > 0.01:
+		sprite.play("run")
+	else:
+		sprite.play("idle")
 
 
 func _update_aim_guide() -> void:
@@ -104,6 +116,7 @@ func take_damage(amount: int, from_position: Vector2) -> void:
 	velocity = (global_position - from_position).normalized() * 260.0
 	health_changed.emit(health, MAX_HEALTH)
 	if health <= 0:
+		sprite.play("hurt")
 		died.emit()
 
 

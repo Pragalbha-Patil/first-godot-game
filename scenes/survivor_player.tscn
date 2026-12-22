@@ -1,12 +1,112 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/survivor_player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/sprites/knight.png" id="2_knight"]
 
-[sub_resource type="AtlasTexture" id="Atlas_knight"]
+[sub_resource type="AtlasTexture" id="p00"]
 atlas = ExtResource("2_knight")
 region = Rect2(0, 0, 32, 32)
-
+[sub_resource type="AtlasTexture" id="p01"]
+atlas = ExtResource("2_knight")
+region = Rect2(32, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="p02"]
+atlas = ExtResource("2_knight")
+region = Rect2(64, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="p03"]
+atlas = ExtResource("2_knight")
+region = Rect2(96, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="p20"]
+atlas = ExtResource("2_knight")
+region = Rect2(0, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p21"]
+atlas = ExtResource("2_knight")
+region = Rect2(32, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p22"]
+atlas = ExtResource("2_knight")
+region = Rect2(64, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p23"]
+atlas = ExtResource("2_knight")
+region = Rect2(96, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p24"]
+atlas = ExtResource("2_knight")
+region = Rect2(128, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p25"]
+atlas = ExtResource("2_knight")
+region = Rect2(160, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p26"]
+atlas = ExtResource("2_knight")
+region = Rect2(192, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p27"]
+atlas = ExtResource("2_knight")
+region = Rect2(224, 64, 32, 32)
+[sub_resource type="AtlasTexture" id="p30"]
+atlas = ExtResource("2_knight")
+region = Rect2(0, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p31"]
+atlas = ExtResource("2_knight")
+region = Rect2(32, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p32"]
+atlas = ExtResource("2_knight")
+region = Rect2(64, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p33"]
+atlas = ExtResource("2_knight")
+region = Rect2(96, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p34"]
+atlas = ExtResource("2_knight")
+region = Rect2(128, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p35"]
+atlas = ExtResource("2_knight")
+region = Rect2(160, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p36"]
+atlas = ExtResource("2_knight")
+region = Rect2(192, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p37"]
+atlas = ExtResource("2_knight")
+region = Rect2(224, 96, 32, 32)
+[sub_resource type="AtlasTexture" id="p50"]
+atlas = ExtResource("2_knight")
+region = Rect2(0, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p51"]
+atlas = ExtResource("2_knight")
+region = Rect2(32, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p52"]
+atlas = ExtResource("2_knight")
+region = Rect2(64, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p53"]
+atlas = ExtResource("2_knight")
+region = Rect2(96, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p54"]
+atlas = ExtResource("2_knight")
+region = Rect2(128, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p55"]
+atlas = ExtResource("2_knight")
+region = Rect2(160, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p56"]
+atlas = ExtResource("2_knight")
+region = Rect2(192, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p57"]
+atlas = ExtResource("2_knight")
+region = Rect2(224, 160, 32, 32)
+[sub_resource type="AtlasTexture" id="p60"]
+atlas = ExtResource("2_knight")
+region = Rect2(0, 192, 32, 32)
+[sub_resource type="AtlasTexture" id="p61"]
+atlas = ExtResource("2_knight")
+region = Rect2(32, 192, 32, 32)
+[sub_resource type="SpriteFrames" id="PlayerFrames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("p00")}, {"duration": 1.0, "texture": SubResource("p01")}, {"duration": 1.0, "texture": SubResource("p02")}, {"duration": 1.0, "texture": SubResource("p03")}],
+"loop": true, "name": &"idle", "speed": 7.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("p20")}, {"duration": 1.0, "texture": SubResource("p21")}, {"duration": 1.0, "texture": SubResource("p22")}, {"duration": 1.0, "texture": SubResource("p23")}, {"duration": 1.0, "texture": SubResource("p24")}, {"duration": 1.0, "texture": SubResource("p25")}, {"duration": 1.0, "texture": SubResource("p26")}, {"duration": 1.0, "texture": SubResource("p27")}, {"duration": 1.0, "texture": SubResource("p30")}, {"duration": 1.0, "texture": SubResource("p31")}, {"duration": 1.0, "texture": SubResource("p32")}, {"duration": 1.0, "texture": SubResource("p33")}, {"duration": 1.0, "texture": SubResource("p34")}, {"duration": 1.0, "texture": SubResource("p35")}, {"duration": 1.0, "texture": SubResource("p36")}, {"duration": 1.0, "texture": SubResource("p37")}],
+"loop": true, "name": &"run", "speed": 14.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("p50")}, {"duration": 1.0, "texture": SubResource("p51")}, {"duration": 1.0, "texture": SubResource("p52")}, {"duration": 1.0, "texture": SubResource("p53")}, {"duration": 1.0, "texture": SubResource("p54")}, {"duration": 1.0, "texture": SubResource("p55")}, {"duration": 1.0, "texture": SubResource("p56")}, {"duration": 1.0, "texture": SubResource("p57")}],
+"loop": true, "name": &"charge", "speed": 20.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("p60")}, {"duration": 1.0, "texture": SubResource("p61")}],
+"loop": true, "name": &"hurt", "speed": 8.0
+}]
 [sub_resource type="CircleShape2D" id="Shape_player"]
 radius = 13.0
 
@@ -15,27 +115,24 @@ z_index = 10
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_player")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -9)
 scale = Vector2(2, 2)
-texture = SubResource("Atlas_knight")
-
+sprite_frames = SubResource("PlayerFrames")
+animation = &"idle"
+autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Shape_player")
-
 [node name="AimGuide" type="Line2D" parent="."]
 z_index = -1
 width = 2.0
 default_color = Color(1, 0.72, 0.28, 0.72)
 begin_cap_mode = 2
 end_cap_mode = 2
-
 [node name="AimMarker" type="Polygon2D" parent="."]
 z_index = 12
 polygon = PackedVector2Array(8, 0, -5, -5, -2, 0, -5, 5)
 color = Color(1, 0.82, 0.35, 0.95)
-
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0

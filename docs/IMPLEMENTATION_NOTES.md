@@ -227,6 +227,7 @@ Retired platformer code may remain temporarily during the vertical slice but mus
 - [x] Add XP shard drops, pickup attraction, XP curve, and level-up draft.
 - [x] Add visible mouse aim guidance, compact regular-weight UI, and an original procedural gothic ambient score.
 - [x] Add Escape pause flow, a compact purple top XP bar, and a soft player-centered visibility circle.
+- [x] Correct pause-mode inheritance so combat fully freezes, animate knight/slime sprite-sheet states, and add animated collectible coin rewards.
 
 ### Phase C — Complete run
 

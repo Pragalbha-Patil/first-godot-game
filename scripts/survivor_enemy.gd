@@ -12,6 +12,8 @@ var health := 32.0
 var _attack_cooldown := 0.0
 var _separation := Vector2.ZERO
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 func _ready() -> void:
 	add_to_group("survivor_enemies")
@@ -33,8 +35,11 @@ func _physics_process(delta: float) -> void:
 			_separation += offset.normalized() * 0.35
 	velocity = (toward + _separation).normalized() * move_speed
 	move_and_slide()
+	sprite.flip_h = velocity.x < 0.0
+	sprite.play("move")
 	if global_position.distance_squared_to(player.global_position) < 32.0 * 32.0 and _attack_cooldown <= 0.0:
 		_attack_cooldown = 0.9
+		sprite.play("attack")
 		player.take_damage(contact_damage, global_position)
 
 
@@ -45,5 +50,9 @@ func take_damage(amount: float, knockback := Vector2.ZERO) -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "modulate", Color.WHITE, 0.12)
 	if health <= 0.0:
+		sprite.play("death")
 		defeated.emit(self, experience_value)
-		queue_free()
+		set_physics_process(false)
+		collision_layer = 0
+		var timer := get_tree().create_timer(0.28)
+		timer.timeout.connect(queue_free)

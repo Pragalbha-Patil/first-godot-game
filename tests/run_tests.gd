@@ -36,7 +36,7 @@ func _test_roguelite_foundation() -> void:
 		_check(InputMap.has_action(action), "roguelite input exists: " + action)
 	for path in ["res://scenes/run.tscn", "res://scenes/survivor_player.tscn",
 			"res://scenes/survivor_enemy.tscn", "res://scenes/survivor_projectile.tscn",
-			"res://scenes/experience_shard.tscn"]:
+			"res://scenes/experience_shard.tscn", "res://scenes/run_coin.tscn"]:
 		var packed: PackedScene = load(path)
 		_check(packed != null, "roguelite scene loads: " + path)
 		if packed != null:

@@ -1,0 +1,55 @@
+[gd_scene load_steps=16 format=3]
+[ext_resource type="Script" path="res://scripts/run_coin.gd" id="1_coin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="2_coin"]
+[sub_resource type="AtlasTexture" id="c0"]
+atlas = ExtResource("2_coin")
+region = Rect2(0, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c1"]
+atlas = ExtResource("2_coin")
+region = Rect2(16, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c2"]
+atlas = ExtResource("2_coin")
+region = Rect2(32, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c3"]
+atlas = ExtResource("2_coin")
+region = Rect2(48, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c4"]
+atlas = ExtResource("2_coin")
+region = Rect2(64, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c5"]
+atlas = ExtResource("2_coin")
+region = Rect2(80, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c6"]
+atlas = ExtResource("2_coin")
+region = Rect2(96, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c7"]
+atlas = ExtResource("2_coin")
+region = Rect2(112, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c8"]
+atlas = ExtResource("2_coin")
+region = Rect2(128, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c9"]
+atlas = ExtResource("2_coin")
+region = Rect2(144, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c10"]
+atlas = ExtResource("2_coin")
+region = Rect2(160, 0, 16, 16)
+[sub_resource type="AtlasTexture" id="c11"]
+atlas = ExtResource("2_coin")
+region = Rect2(176, 0, 16, 16)
+[sub_resource type="SpriteFrames" id="CoinFrames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("c0")}, {"duration": 1.0, "texture": SubResource("c1")}, {"duration": 1.0, "texture": SubResource("c2")}, {"duration": 1.0, "texture": SubResource("c3")}, {"duration": 1.0, "texture": SubResource("c4")}, {"duration": 1.0, "texture": SubResource("c5")}, {"duration": 1.0, "texture": SubResource("c6")}, {"duration": 1.0, "texture": SubResource("c7")}, {"duration": 1.0, "texture": SubResource("c8")}, {"duration": 1.0, "texture": SubResource("c9")}, {"duration": 1.0, "texture": SubResource("c10")}, {"duration": 1.0, "texture": SubResource("c11")}], "loop": true, "name": &"spin", "speed": 14.0}]
+[sub_resource type="CircleShape2D" id="CoinShape"]
+radius = 10.0
+[node name="RunCoin" type="Area2D"]
+z_index = 7
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_coin")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CoinShape")
