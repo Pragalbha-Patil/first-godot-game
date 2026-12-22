@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/experience_shard.gd" id="1_shard"]
+
+[sub_resource type="CircleShape2D" id="Shape_shard"]
+radius = 10.0
+
+[node name="ExperienceShard" type="Area2D"]
+z_index = 4
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_shard")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -9, 7, 0, 0, 9, -7, 0)
+color = Color(0.35, 0.9, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_shard")

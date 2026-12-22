@@ -72,11 +72,11 @@ func _build() -> void:
 	_main_panel.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(_main_panel)
 
-	_title_label = UIHelpers.make_label("FIRST GODOT GAME", 68, UIHelpers.COLOR_ACCENT)
+	_title_label = UIHelpers.make_label("FIRST KNIGHT", 68, UIHelpers.COLOR_ACCENT)
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_main_panel.add_child(_title_label)
 
-	_subtitle_label = UIHelpers.make_label("A tiny knight. A lot of slimes.", 28, UIHelpers.COLOR_MUTED)
+	_subtitle_label = UIHelpers.make_label("Survive the fallen courtyard.", 28, UIHelpers.COLOR_MUTED)
 	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_main_panel.add_child(_subtitle_label)
 
@@ -92,7 +92,7 @@ func _build() -> void:
 	_play_button.pressed.connect(_on_play_pressed)
 	_main_panel.add_child(_play_button)
 
-	_level_select_button = UIHelpers.make_button("Level Select")
+	_level_select_button = UIHelpers.make_button("Legacy Levels")
 	_level_select_button.pressed.connect(_on_level_select_pressed)
 	_main_panel.add_child(_level_select_button)
 
@@ -120,18 +120,10 @@ func _build() -> void:
 
 
 func _refresh() -> void:
-	var has_progress := Game.unlocked_level > 1 or Game.completed or not Game.best_coins.is_empty()
-	_continue_button.visible = has_progress
-	_play_button.text = "New Game" if has_progress else "Play"
-	_progress_label.text = "Levels unlocked: %d / %d   Coins collected: %d" % [
-		Game.unlocked_level, LevelData.LEVEL_COUNT, Game.total_coins_collected,
-	]
-	if Game.completed:
-		_progress_label.text = "You saved the kingdom!   " + _progress_label.text
-	if _continue_button.visible:
-		_continue_button.grab_focus()
-	else:
-		_play_button.grab_focus()
+	_continue_button.visible = false
+	_play_button.text = "Enter Courtyard"
+	_progress_label.text = "WASD to move   Mouse / Space to charge   Shift to dash"
+	_play_button.grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -145,13 +137,11 @@ func _on_continue_pressed() -> void:
 
 
 func _on_play_pressed() -> void:
-	Game.reset_progress()
-	Game.selected_level = 1
 	_start_game()
 
 
 func _start_game() -> void:
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/run.tscn")
 
 
 func _on_level_select_pressed() -> void:

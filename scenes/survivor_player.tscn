@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/survivor_player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/knight.png" id="2_knight"]
+
+[sub_resource type="AtlasTexture" id="Atlas_knight"]
+atlas = ExtResource("2_knight")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="Shape_player"]
+radius = 13.0
+
+[node name="SurvivorPlayer" type="CharacterBody2D"]
+z_index = 10
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+scale = Vector2(2, 2)
+texture = SubResource("Atlas_knight")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+zoom = Vector2(2, 2)

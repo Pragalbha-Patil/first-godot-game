@@ -1,6 +1,6 @@
-# First Godot Game
+# First Knight
 
-A pixel-art platformer expanded for Godot 4.8 with five levels, deterministic procedural maps, player abilities, power-ups, progression, and a Slime King boss.
+A top-down gothic survivor roguelite in development with automatic weapons, aimed abilities, escalating ten-minute runs, build choices, and unlock-based progression. The previous platformer remains available through **Legacy Levels** while the new vertical slice is built.
 
 ## Play
 
@@ -12,18 +12,18 @@ Open the project in Godot 4.8 and press **F6**, or run:
 
 ## Controls
 
-- **Move:** Arrow keys or `A` / `D`
-- **Jump / double jump:** `Space`
+- **Move:** Arrow keys or `WASD`
+- **Knight's Charge:** Left mouse, `Space`, or controller face button
 - **Dash:** `Shift` or `X`
 - **Pause:** `Esc` or `P`
 
 ## Features
 
-- Five levels: one handcrafted, three seeded procedural levels, and one boss arena
-- Coyote time, jump buffering, double jump, air dash, health, and temporary invincibility
-- Green and purple slime variants plus the Slime King
-- Coins, healing fruit, moving platforms, portals, and saved progression
+- Top-down scrolling arena with continuously escalating enemy pressure
+- Automatic attacks plus the aimed Knight's Charge ability
+- Experience shards, level-ups, and run-defining upgrade choices
 - Responsive menus, compact HUD, pause/settings screens, and Web/Windows export presets
+- Legacy five-level platformer retained during the roguelite conversion
 
 ## Tests
 

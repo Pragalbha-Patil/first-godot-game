@@ -21,12 +21,28 @@ func _check(condition: bool, message: String) -> void:
 
 func _run_all() -> void:
 	_test_level_catalogue()
+	_test_roguelite_foundation()
 	_test_level_1_integrity()
 	_test_procedural_levels()
 	_test_boss_level()
 	_test_tileset()
 	_test_game_state()
 	_test_scene_instantiation()
+
+
+func _test_roguelite_foundation() -> void:
+	_check(ProjectSettings.get_setting("application/config/name") == "First Knight", "project uses First Knight title")
+	for action in ["move_up", "move_down", "move_left", "move_right", "dash", "active_ability"]:
+		_check(InputMap.has_action(action), "roguelite input exists: " + action)
+	for path in ["res://scenes/run.tscn", "res://scenes/survivor_player.tscn",
+			"res://scenes/survivor_enemy.tscn", "res://scenes/survivor_projectile.tscn",
+			"res://scenes/experience_shard.tscn"]:
+		var packed: PackedScene = load(path)
+		_check(packed != null, "roguelite scene loads: " + path)
+		if packed != null:
+			var instance := packed.instantiate()
+			_check(instance != null, "roguelite scene instantiates: " + path)
+			instance.free()
 
 
 func _test_level_catalogue() -> void:
