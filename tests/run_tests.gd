@@ -43,6 +43,10 @@ func _test_roguelite_foundation() -> void:
 			var instance := packed.instantiate()
 			_check(instance != null, "roguelite scene instantiates: " + path)
 			instance.free()
+	var pause_script: Script = load("res://scripts/survivor_pause_menu.gd")
+	var darkness_script: Script = load("res://scripts/player_darkness.gd")
+	_check(pause_script != null, "survivor pause menu script loads")
+	_check(darkness_script != null, "player darkness script loads")
 
 
 func _test_level_catalogue() -> void:

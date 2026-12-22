@@ -5,6 +5,8 @@ const PLAYER_SCENE := preload("res://scenes/survivor_player.tscn")
 const ENEMY_SCENE := preload("res://scenes/survivor_enemy.tscn")
 const PROJECTILE_SCENE := preload("res://scenes/survivor_projectile.tscn")
 const SHARD_SCENE := preload("res://scenes/experience_shard.tscn")
+const PAUSE_MENU_SCRIPT := preload("res://scripts/survivor_pause_menu.gd")
+const DARKNESS_SCRIPT := preload("res://scripts/player_darkness.gd")
 const RUN_DURATION := 600.0
 
 var player: CharacterBody2D
@@ -19,10 +21,13 @@ var _hud_level: Label
 var _hud_active: Label
 var _xp_bar: ProgressBar
 var _upgrade_layer: CanvasLayer
+var _pause_menu: CanvasLayer
+var _run_finished := false
 
 
 func _ready() -> void:
 	add_to_group("run_manager")
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.seed = int(Time.get_unix_time_from_system())
 	_build_arena()
 	player = PLAYER_SCENE.instantiate() as CharacterBody2D
@@ -31,7 +36,13 @@ func _ready() -> void:
 	player.experience_changed.connect(_on_experience_changed)
 	player.level_up_requested.connect(_show_upgrade_draft)
 	player.died.connect(_on_player_died)
+	var darkness := DARKNESS_SCRIPT.new() as CanvasLayer
+	darkness.player = player
+	add_child(darkness)
 	_build_hud()
+	_pause_menu = PAUSE_MENU_SCRIPT.new() as CanvasLayer
+	_pause_menu.resume_requested.connect(_resume_run)
+	add_child(_pause_menu)
 	_on_health_changed(player.health, 100)
 	_on_experience_changed(0, player.experience_required, player.level)
 
@@ -68,6 +79,33 @@ func _process(delta: float) -> void:
 	_hud_active.modulate = UIHelpers.COLOR_ACCENT if player.active_cooldown <= 0.0 else UIHelpers.COLOR_MUTED
 	if elapsed >= RUN_DURATION:
 		_show_result("COURTYARD SURVIVED", "The deeper darkness is not yet ready.")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		if _run_finished or _upgrade_layer != null:
+			return
+		if get_tree().paused:
+			_resume_run()
+		else:
+			get_tree().paused = true
+			Music.stream_paused = true
+			_pause_menu.open()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_inside_tree() and not _run_finished \
+			and _upgrade_layer == null and not get_tree().paused:
+		get_tree().paused = true
+		Music.stream_paused = true
+		_pause_menu.open()
+
+
+func _resume_run() -> void:
+	_pause_menu.close()
+	Music.stream_paused = false
+	get_tree().paused = false
 
 
 func spawn_enemy() -> void:
@@ -154,13 +192,22 @@ func _build_hud() -> void:
 	_hud_active.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	root.add_child(_hud_active)
 	_xp_bar = ProgressBar.new()
-	_xp_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_xp_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_xp_bar.offset_left = 18.0
 	_xp_bar.offset_right = -18.0
-	_xp_bar.offset_top = -22.0
-	_xp_bar.offset_bottom = -10.0
+	_xp_bar.offset_top = 76.0
+	_xp_bar.offset_bottom = 86.0
 	_xp_bar.show_percentage = false
+	_xp_bar.add_theme_stylebox_override("background", _bar_style(Color(0.055, 0.045, 0.075, 0.92)))
+	_xp_bar.add_theme_stylebox_override("fill", _bar_style(Color(0.45, 0.18, 0.72, 1.0)))
 	root.add_child(_xp_bar)
+
+
+func _bar_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(4)
+	return style
 
 
 func _on_health_changed(current: int, maximum: int) -> void:
@@ -225,6 +272,9 @@ func _on_player_died() -> void:
 
 
 func _show_result(title_text: String, body_text: String) -> void:
+	if _run_finished:
+		return
+	_run_finished = true
 	get_tree().paused = true
 	var layer := CanvasLayer.new()
 	layer.layer = 40

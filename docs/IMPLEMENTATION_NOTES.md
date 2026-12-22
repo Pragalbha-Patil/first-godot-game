@@ -226,6 +226,7 @@ Retired platformer code may remain temporarily during the vertical slice but mus
 - [ ] Build Corrupted Slime and one contrasting ranged or lunging enemy. (Basic pursuer implemented.)
 - [x] Add XP shard drops, pickup attraction, XP curve, and level-up draft.
 - [x] Add visible mouse aim guidance, compact regular-weight UI, and an original procedural gothic ambient score.
+- [x] Add Escape pause flow, a compact purple top XP bar, and a soft player-centered visibility circle.
 
 ### Phase C — Complete run
 
@@ -256,7 +257,35 @@ Retired platformer code may remain temporarily during the vertical slice but mus
 - Run replay summary showing the build timeline and damage contribution by weapon.
 - Optional local co-op only after the single-player combat and performance budgets are stable.
 
-## 11. Quality gates
+## 11. Inspiration research and original adaptation
+
+Public information about *Disfigure* was reviewed for broad genre lessons. No credible public source repository was found, so First Knight will not reproduce its code, assets, exact upgrades, or internal algorithms.
+
+Verified public design observations:
+
+- Restricted circle/cone visibility is central to combat and can interact with upgrades.
+- Aiming remains active, with optional assistance and controller support.
+- Enemy pressure uses timed escalation, bosses, and post-boss pacing changes.
+- Readability options include crosshair/player colors, projectile opacity, damage-text controls, aim assist, controller navigation, and reduced visual noise.
+- Music gains layers and distinct boss cues as run intensity changes.
+
+Sources:
+
+- [Official Disfigure Steam page](https://store.steampowered.com/app/2083160/Disfigure/)
+- [Official Disfigure Steam news feed](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2083160&count=100&format=json)
+- [Official soundtrack page](https://store.steampowered.com/app/5126840/Disfigure_Soundtrack/)
+
+Original First Knight adaptations:
+
+- The knight uses a soft circular lantern radius; later upgrades may trade radius, edge softness, and enemy reveal for combat power.
+- Telegraphs and directional warning audio must remain detectable beyond full visibility.
+- A future **questing beam** may provide long directional sight as an alternative stance, but will use original rules and presentation.
+- Encounter pressure will use a resource-driven threat budget and weighted perimeter sectors rather than a fixed corner pattern.
+- Upgrade branches will use First Knight themes such as Steel, Faith, Blood, and Lantern, with pool pruning after elites.
+- Music will gain original swarm, elite, and boss layers over the new procedural gothic ambience.
+- Accessibility objectives include aim assist strength, reticle color/size, visibility controls, HUD scale, reduced flashes, and projectile opacity.
+
+## 12. Quality gates
 
 - A run can start, finish, fail, restart, and return to the menu without stale state.
 - The same seed produces the same milestone schedule and upgrade drafts.
@@ -266,7 +295,9 @@ Retired platformer code may remain temporarily during the vertical slice but mus
 - Boss attacks remain readable at peak effect density.
 - Save migration preserves existing settings while initializing new unlock data safely.
 - Headless tests and scene smoke tests pass before every delivery commit.
+- Escape toggles pause reliably, focus loss pauses automatically, and music/gameplay do not continue unexpectedly in the background.
+- The darkness mask never covers the HUD and does not conceal unavoidable attack telegraphs.
 
-## 12. Previous foundation
+## 13. Previous foundation
 
 The repository already contains a completed Godot 4.8 platformer expansion with responsive UI, procedural platform levels, a boss, save progression, export presets, and 105 passing headless checks. Commit `c3d11b4` is the stable pre-roguelite baseline. This work is retained as reference while the new vertical slice is developed.
